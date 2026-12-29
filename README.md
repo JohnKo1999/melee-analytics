@@ -8,23 +8,26 @@ the scoreboard?**
 ## Results
 
 From 9,328 replays (January 2025 to December 2026), **6,420 valid 1v1 games** against 1,273
-opponents survived cleaning. I won 75.3% of them: 80.9% in unranked and 56.7% in direct matches.
+opponents survived cleaning. The results below cover only the games where I played Marth:
+**4,283 games** against 880 opponents. I won 79.4% of them: 90.3% in unranked and 56.2% in direct
+matches.
 
 ![Odds ratios for seven habits](figures/habits.png)
 
-- **Input speed, grab success and wavedashing have the strongest links to winning.** One
-  standard deviation more goes with 1.75x, 1.61x and 1.31x the odds of winning, after controlling
-  for both characters, stage and match mode.
-- **L-cancelling has a smaller link** (1.13x), and more spot dodges go with losing (0.89x).
-- **Rolls and missed techs show no clear link**: their intervals include 1.
-- **No sign of session fatigue:** my win rate was 75.6% in the first game of a session and 75.1%
-  from the tenth game on.
-- **The first stock matters:** I won 86% of games when I took it and 54% when I lost it.
+- **Grab success, input speed and wavedashing have the strongest links to winning.** One
+  standard deviation more goes with 2.21x, 1.67x and 1.32x the odds of winning, after controlling
+  for the opponent's character, stage and match mode.
+- **More spot dodges go with losing** (0.89x).
+- **L-cancelling, rolls and missed techs show no clear link**: their intervals include 1.
+- **Little sign of session fatigue:** in unranked I won 91.5% of first games in a session and
+  88.7% from the tenth game on. In direct, the first game stands out (78.8% of 66 games), but my
+  win rate then stays level at 54-56%.
+- **The first stock matters:** I won 89% of games when I took it and 58% when I lost it.
 
-These are associations, not proof of cause (see [Limits](#limits)). The model uses the 5,905 games
+These are associations, not proof of cause (see [Limits](#limits)). The model uses the 3,903 games
 where every habit could be measured.
 
-![Unranked win rate by matchup](figures/matchups.png)
+![Marth win rate by matchup, unranked vs. direct](figures/matchups.png)
 
 ```
 .slp replays ──► slp.py (parser) ──► build_dataset.py ──► CSVs ──► PostgreSQL ──► analysis.sql
@@ -50,12 +53,37 @@ psql -d melee -f sql/schema.sql
 psql -d melee -v min_games=10 -f sql/analysis.sql
 
 # 3. Model habits vs. winning (needs 60+ games with 15+ wins and 15+ losses)
-python model.py
-python model.py --matchup Jigglypuff
+python model.py --data data
+python model.py --data data --mode direct --matchup Fox
 
-# 4. Redraw the README charts
+# 4. Win rate by matchup, unranked vs. direct
+python matchups.py --data data
+python matchups.py --data data --openings                   # openings per kill, mine vs. theirs
+python matchups.py --data data --opponents                  # direct opponents and their IDs
+python matchups.py --data data --opponent opp_xxxxxxxx      # one person (ID or connect code)
+
+# Optional: unranked win rate by opponent's latest Slippi rank
+python ranks.py "/path/to/Slippi" --data data_2025_2026     # looks ranks up online, 1 per second
+python matchups.py --data data_2025_2026 --ranks
+python matchups.py --data data_2025_2026 --rank Diamond Master
+
+# Optional: how often each move and grab lands (same filters as matchups.py)
+python moves.py "/path/to/Slippi" --data data_2025_2026     # reads every replay once
+python moves.py --data data_2025_2026 --mode direct
+python moves.py --data data_2025_2026 --wins                # how each move is linked to winning
+python moves.py --data data_2025_2026 --side-b              # Dancing Blade split by hit and direction
+
+# Optional: more habits (movement, positioning, defense, punishes, edgeguarding, reactions)
+python habits.py "/path/to/Slippi" --data data_2025_2026    # reads every replay once
+python habits.py --data data_2025_2026 --matchup Fox --rank Grandmaster
+
+# 5. Redraw the README charts
 python charts.py --data data
 ```
+
+`model.py` and `matchups.py` share the filters `--mode`, `--opponent`, `--matchup` (their
+character) and `--rank` (their latest rank, not their rank when we played). Only games where I play Marth are used: change `MY_CHARACTERS` in `model.py`, and the
+matching line in `sql/schema.sql`, to alter that.
 
 Slippi Launcher usually saves replays in `Documents/Slippi/`, in monthly subfolders.
 
@@ -132,13 +160,13 @@ and a confidence interval.
 - **Causes vs. scoreboard:** neutral win ratio, damage per opening, and openings per kill
   describe *how* a game was won; they nearly define winning. `model.py` leaves them out and
   tests only habits I can change (L-cancelling, rolls, spot dodges, tech choices, grab
-  success, wavedash frequency, input speed), with both characters, stage and match mode as
-  controls. Categories with under 30 games are grouped as "Other".
+  success, wavedash frequency, input speed), with the opponent's character, stage and match
+  mode as controls (plus mine, if more than one is included). Categories with under 30 games are grouped as "Other".
 - **Confounding:** a strong opponent can make my execution worse *and* beat me, so a habit
   can look harmful when it's really a sign of a hard opponent. Comparing within a matchup,
   and against repeat opponents, reduces (but doesn't remove) this.
 - **Independence:** games against the same person aren't independent, so the model's standard
-  errors are clustered by opponent. The simple win-rate intervals don't adjust for this.
+  errors are clustered by opponent (plain robust errors when filtered to one person). The simple win-rate intervals don't adjust for this.
 
 ## Limits
 

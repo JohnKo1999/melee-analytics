@@ -107,7 +107,8 @@ SELECT g.game_id, g.start_at, g.stage, g.duration_s, g.match_mode, g.ended_by_qu
 FROM games g
 JOIN player_games me ON me.game_id = g.game_id AND me.is_me
 JOIN player_games op ON op.game_id = g.game_id AND NOT op.is_me
-WHERE g.is_valid AND me.won IS NOT NULL;
+WHERE g.is_valid AND me.won IS NOT NULL
+  AND me.character = 'Marth';           -- same rule as MY_CHARACTERS in model.py
 
 SELECT 'games' AS tbl, COUNT(*) FROM games
 UNION ALL SELECT 'player_games', COUNT(*) FROM player_games
