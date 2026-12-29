@@ -1,0 +1,6 @@
+game_id,file_name,rule,detail
+sample_1,sample_1.slp,rollback_frames_removed,280
+sample_2,sample_2.slp,rollback_frames_removed,80
+sample_4,sample_4.slp,rollback_frames_removed,4
+sample_5,sample_5.slp,rollback_frames_removed,6
+sample_5,sample_5.slp,ended_by_quit,quitter stock lead at quit: -1

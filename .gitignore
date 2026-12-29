@@ -1,0 +1,8 @@
+replays/
+*.slp
+__pycache__/
+
+# full personal dataset: contains player tags, timestamps and hashed connect codes
+data_2025_2026/
+venv/
+.venv/

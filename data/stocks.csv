@@ -1,0 +1,27 @@
+game_id,victim_is_me,stock_number,death_frame,percent_at_death,stock_duration_s,killed_by,kill_move
+sample_1,False,4,2555,120.7,44.6,opponent,Up B
+sample_1,False,3,4233,111.9,28.0,opponent,Up B
+sample_1,True,4,5629,120.0,95.9,opponent,Back Air
+sample_1,False,2,8481,130.5,70.8,opponent,Up Tilt
+sample_1,False,1,9298,39.8,13.6,opponent,Down Air
+sample_2,False,4,5096,176.2,87.0,opponent,Up Tilt
+sample_2,True,4,6787,148.0,115.2,opponent,Back Air
+sample_2,False,3,8296,104.1,53.3,opponent,Forward Smash
+sample_2,False,2,10182,96.8,31.4,opponent,Forward Smash
+sample_2,False,1,12391,104.3,36.8,opponent,Forward Smash
+sample_3,False,4,2901,105.8,50.4,opponent,Forward Smash
+sample_3,False,3,5301,107.6,40.0,opponent,Up B
+sample_3,False,2,6870,94.9,26.1,opponent,Forward Smash
+sample_3,True,4,8432,171.7,142.6,opponent,Back Air
+sample_3,False,1,8987,97.8,35.3,opponent,Forward Smash
+sample_4,False,4,2572,142.9,44.9,opponent,Forward Air
+sample_4,True,4,4210,121.7,72.2,opponent,Back Air
+sample_4,False,3,5464,119.7,48.2,opponent,Forward Air
+sample_4,True,3,6027,75.4,30.3,opponent,Forward Air
+sample_4,False,2,7366,127.5,31.7,opponent,Forward Air
+sample_4,False,1,8416,69.9,17.5,opponent,Forward Air
+sample_5,False,4,4406,144.3,75.5,opponent,Forward Smash
+sample_5,False,3,5617,79.2,20.2,opponent,Forward Smash
+sample_5,True,4,6072,165.4,103.2,opponent,Back Air
+sample_5,True,3,7833,131.8,29.4,opponent,Down Smash
+sample_5,False,2,9083,139.3,57.8,opponent,Forward Air

@@ -1,0 +1,6 @@
+game_id,file_name,start_at,stage,duration_s,match_mode,game_number,replay_version,rollback_frames,end_method,ended_by_quit,quitter,quitter_stock_lead,is_valid,invalid_reason
+sample_1,sample_1.slp,2025-01-01T00:00:00Z,Battlefield,155.6,unranked,1,3.17.0,280,game,False,,,True,
+sample_2,sample_2.slp,2025-01-01T00:02:42Z,Dream Land,207.2,unranked,2,3.17.0,80,game,False,,,True,
+sample_3,sample_3.slp,2025-01-01T00:06:20Z,Final Destination,150.4,unranked,1,3.17.0,0,game,False,,,True,
+sample_4,sample_4.slp,2025-01-01T00:10:00Z,Pokémon Stadium,140.9,unranked,1,3.17.0,4,game,False,,,True,
+sample_5,sample_5.slp,2025-01-01T00:12:30Z,Battlefield,172.9,unranked,2,3.17.0,6,no_contest,True,opp,-1,True,
